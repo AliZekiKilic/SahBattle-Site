@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SahBattle: Castle Wars</title>
+<meta name="description" content="Castle wars begin! A mobile 1v1 tactical duel. / Kale savaşları başlıyor! Mobil 1v1 taktik düello.">
+<meta name="theme-color" content="#0d1f14">
+<meta property="og:title" content="SahBattle: Castle Wars">
+<meta property="og:image" content="assets/img/art/og.jpg">
+<link rel="icon" href="assets/img/brand/icon.png">
+<link rel="preload" as="image" href="assets/img/art/hero.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/img/art/hero_m.webp" media="(max-width:860px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/img/brand/icon.png" alt="" width="36" height="36"><span>SahBattle</span></a>
+  <nav>
+    <a href="#how" data-i18n="nav_how"></a>
+    <a href="#arena" data-i18n="nav_arena"></a>
+    <a href="#kings" data-i18n="nav_kings"></a>
+    <a href="#cannon" data-i18n="nav_cannon"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="tr">TR</button><button data-lang="en">EN</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <picture class="hero-bg" data-parallax="0.25">
+    <source media="(max-width:860px)" srcset="assets/img/art/hero_m.webp">
+    <img src="assets/img/art/hero.webp" alt="Kral Bora">
+  </picture>
+  <div class="hero-shade"></div>
+  <div class="embers" id="embers"></div>
+  <div class="hero-in">
+    <img class="logo" src="assets/img/brand/logo.webp" alt="SahBattle Castle Wars">
+    <h1 data-i18n="hero_h"></h1>
+    <p data-i18n="hero_p"></p>
+    <div class="cta">
+      <span class="btn btn-soon" data-i18n="cta_soon"></span>
+      <a class="btn btn-ghost" href="#how" data-i18n="cta_how"></a>
+    </div>
+    <small class="note" data-i18n="cta_note"></small>
+  </div>
+  <a class="scroll-hint" href="#how" aria-label="Scroll">↓</a>
+</section>
+
+<!-- HOW TO PLAY: scroll story -->
+<section class="sec dark" id="how">
+  <div class="wrap center reveal">
+    <h2 data-i18n="how_h"></h2>
+    <p class="lead" data-i18n="how_p"></p>
+  </div>
+  <div class="wrap story">
+    <div class="story-media">
+      <div class="frame">
+        <img class="sm on" src="assets/img/art/step_hide.webp" alt="">
+        <img class="sm" src="assets/img/art/step_traps.webp" alt="" loading="lazy">
+        <img class="sm" src="assets/img/art/step_fire.webp" alt="" loading="lazy">
+        <img class="sm" src="assets/img/art/step_win.webp" alt="" loading="lazy">
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <ol class="story-steps">
+      <li class="ss on"><span class="num">1</span><h3 data-i18n="s1_h"></h3><p data-i18n="s1_p"></p><img class="ss-img" src="assets/img/art/step_hide.webp" alt="" loading="lazy"></li>
+      <li class="ss"><span class="num">2</span><h3 data-i18n="s2_h"></h3><p data-i18n="s2_p"></p><img class="ss-img" src="assets/img/art/step_traps.webp" alt="" loading="lazy"></li>
+      <li class="ss"><span class="num">3</span><h3 data-i18n="s3_h"></h3><p data-i18n="s3_p"></p><img class="ss-img" src="assets/img/art/step_fire.webp" alt="" loading="lazy"></li>
+      <li class="ss"><span class="num">4</span><h3 data-i18n="s4_h"></h3><p data-i18n="s4_p"></p><img class="ss-img" src="assets/img/art/step_win.webp" alt="" loading="lazy"></li>
+    </ol>
+  </div>
+
+  <div class="wrap try">
+    <div class="try-text reveal">
+      <h2 data-i18n="demo_title"></h2>
+      <p class="lead" data-i18n="demo_lead"></p>
+      <ul class="legend">
+        <li><i class="lg miss"></i><span data-i18n="lg_miss"></span></li>
+        <li><i class="lg gone"></i><span data-i18n="lg_gone"></span></li>
+        <li><i class="lg hit"></i><span data-i18n="lg_hit"></span></li>
+      </ul>
+    </div>
+    <div class="demo reveal">
+      <div class="demo-top">
+        <strong data-i18n="demo_h"></strong>
+        <span class="shots"><span data-i18n="demo_shots"></span> <b id="shotsLeft">6</b></span>
+      </div>
+      <div class="board" id="board" aria-label="demo board"></div>
+      <p class="demo-msg" id="demoMsg"></p>
+      <button class="btn btn-sm" id="demoReset" data-i18n="demo_reset"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ARENA -->
+<section class="arena" id="arena">
+  <div class="arena-img"><img id="arenaImg" src="assets/img/art/battle.webp" alt="" loading="lazy"></div>
+  <div class="arena-text wrap reveal">
+    <h2 data-i18n="arena_h"></h2>
+    <p class="lead" data-i18n="arena_p"></p>
+    <div class="chips">
+      <span data-i18n="chip1"></span><span data-i18n="chip2"></span><span data-i18n="chip3"></span>
+    </div>
+  </div>
+</section>
+
+<!-- KINGS -->
+<section class="sec dark" id="kings">
+  <div class="wrap center reveal">
+    <h2 data-i18n="kings_h"></h2>
+    <p class="lead" data-i18n="kings_p"></p>
+  </div>
+  <div class="kings" id="kingList"></div>
+  <p class="hint center" data-i18n="kings_hint"></p>
+</section>
+
+<!-- CANNON -->
+<section class="sec cannon" id="cannon">
+  <div class="wrap two">
+    <div class="cannon-stage reveal" id="cannonStage">
+      <div class="flash"></div>
+      <img src="assets/img/cannon.webp" alt="Cannon">
+      <div class="cball"></div>
+      <div class="smoke"></div>
+    </div>
+    <div class="reveal">
+      <h2 data-i18n="cannon_h"></h2>
+      <p class="lead" data-i18n="cannon_p"></p>
+      <ul class="ticks">
+        <li data-i18n="cannon_l1"></li>
+        <li data-i18n="cannon_l2"></li>
+        <li data-i18n="cannon_l3"></li>
+      </ul>
+      <button class="btn" id="fireBtn" data-i18n="fire"></button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec">
+  <div class="wrap center reveal"><h2 data-i18n="feat_h"></h2></div>
+  <div class="wrap feats">
+    <div class="feat reveal"><b>20+</b><span data-i18n="ft1"></span></div>
+    <div class="feat reveal" style="--d:.08s"><b>10</b><span data-i18n="ft2"></span></div>
+    <div class="feat reveal" style="--d:.16s"><b>🏆</b><span data-i18n="ft3"></span></div>
+    <div class="feat reveal" style="--d:.24s"><b>🎁</b><span data-i18n="ft4"></span></div>
+    <div class="feat reveal" style="--d:.32s"><b>🤝</b><span data-i18n="ft5"></span></div>
+    <div class="feat reveal" style="--d:.40s"><b>🤖</b><span data-i18n="ft6"></span></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="assets/img/brand/logo.webp" alt="SahBattle" width="160">
+  <p><span data-i18n="foot_by"></span> <b>Soffy Game</b></p>
+  <p class="links">
+    <a href="https://sahbattle.selinushms.com/privacy" data-i18n="foot_priv"></a> ·
+    <a href="https://sahbattle.selinushms.com/delete-account" data-i18n="foot_del"></a> ·
+    <a href="mailto:soffygame7@gmail.com">soffygame7@gmail.com</a>
+  </p>
+  <small data-i18n="foot_note"></small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
