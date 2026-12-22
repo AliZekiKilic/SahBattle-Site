@@ -189,3 +189,12 @@ h3{font-size:24px;margin-bottom:8px}
   *{animation:none!important;transition:none!important}
   .reveal,.king-card{opacity:1;transform:none}
 }
+
+/* PLAY */
+.btn-play{display:inline-flex;align-items:center;gap:10px}
+.btn-play .gp{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 0 #fff8)}
+.btn-play.big{font-size:20px;padding:18px 34px;margin-top:26px}
+.btn-play.big .gp{width:30px;height:30px}
+.nav-dl{font-weight:800;font-size:14px;padding:8px 16px;border-radius:99px;color:#2a1a00;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 3px 0 #a8731a}
+.final{padding:110px 0;background:radial-gradient(circle at 50% 40%,#f5b94233,transparent 60%),linear-gradient(180deg,var(--bg),#0b2216)}
+@media(max-width:860px){.nav-dl{padding:7px 12px;font-size:13px}.btn-play.big{font-size:17px;padding:15px 24px}}

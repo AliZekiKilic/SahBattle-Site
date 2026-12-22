@@ -5,8 +5,9 @@
       nav_how: "Nasıl oynanır", nav_arena: "Savaş alanı", nav_kings: "Krallar", nav_cannon: "Top",
       hero_h: "Kale Savaşları Başlıyor!",
       hero_p: "Şahını sakla, tuzaklarını kur, rakip kaleyi topa tut. Mobilde 1v1 taktik düello.",
-      cta_soon: "Google Play • Yakında", cta_how: "Nasıl oynanır?",
-      cta_note: "Şu an Google Play'de kapalı testte.",
+      cta_play: "Google Play'den İndir", nav_dl: "İndir", cta_how: "Nasıl oynanır?",
+      final_h: "Surlara çık, savaş seni bekliyor!", final_p: "SahBattle Google Play'de. Ücretsiz indir, ilk düellona hemen başla.",
+      cta_note: "Ücretsiz • Android",
       how_h: "Nasıl oynanır?", how_p: "Dört adımda kale savaşı. Aşağı kaydır, savaşı izle.",
       s1_h: "Şahını sakla", s1_p: "Kendi kalendeki tahtada bir kareye şahını gizle. Rakip nerede olduğunu bilmez. Maç boyunca yerini değiştirebilirsin ama her hareket iz bırakır.",
       s2_h: "Tuzaklarını kur", s2_p: "Mayın, Sis Perdesi, Buz Tuzağı, Sahte İz, Gözcü Kulesi ve daha fazlası. 20'den fazla tuzakla rakibini yanılt, yavaşlat ya da cezalandır.",
@@ -39,8 +40,9 @@
       nav_how: "How to play", nav_arena: "Battlefield", nav_kings: "Kings", nav_cannon: "Cannon",
       hero_h: "Castle Wars Begin!",
       hero_p: "Hide your king, set your traps, bombard the rival castle. A 1v1 tactical duel on mobile.",
-      cta_soon: "Google Play • Coming soon", cta_how: "How to play",
-      cta_note: "Currently in closed testing on Google Play.",
+      cta_play: "Get it on Google Play", nav_dl: "Download", cta_how: "How to play",
+      final_h: "To the walls, the war awaits!", final_p: "SahBattle is on Google Play. Download it for free and start your first duel now.",
+      cta_note: "Free • Android",
       how_h: "How to play", how_p: "Castle war in four steps. Scroll down and watch the battle.",
       s1_h: "Hide your king", s1_p: "Hide your king on a square of the board inside your castle. Your rival can't see where. You can move it during the match, but every move leaves a trail.",
       s2_h: "Set your traps", s2_p: "Mines, Smoke Screens, Ice Traps, Fake Trails, Watchtowers and more. Over 20 traps to mislead, slow down or punish your rival.",
@@ -136,6 +138,7 @@
     document.querySelectorAll("[data-i18n]").forEach(function (e) { e.textContent = t(e.getAttribute("data-i18n")); });
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === lang); });
     renderKings();
+    document.querySelectorAll(".play-link").forEach(function (a) { a.href = "https://play.google.com/store/apps/details?id=com.azk.sahbattle&hl=" + lang; });
     setMsg(demo.key);
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
